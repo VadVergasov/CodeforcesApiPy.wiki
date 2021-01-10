@@ -2,6 +2,7 @@
 
 * [api\_requests](#api_requests)
   * [CodeforcesApi](#api_requests.CodeforcesApi)
+    * [\_\_init\_\_](#api_requests.CodeforcesApi.__init__)
     * [blog\_entry\_comments](#api_requests.CodeforcesApi.blog_entry_comments)
     * [blog\_entry\_view](#api_requests.CodeforcesApi.blog_entry_view)
     * [contest\_hacks](#api_requests.CodeforcesApi.contest_hacks)
@@ -20,6 +21,7 @@
     * [user\_status](#api_requests.CodeforcesApi.user_status)
 * [parse\_methods](#parse_methods)
   * [CodeforcesParser](#parse_methods.CodeforcesParser)
+    * [\_\_init\_\_](#parse_methods.CodeforcesParser.__init__)
     * [get\_solution](#parse_methods.CodeforcesParser.get_solution)
 * [\_\_init\_\_](#__init__)
 * [api\_request\_maker](#api_request_maker)
@@ -42,6 +44,15 @@ class CodeforcesApi(CodeforcesApiRequestMaker)
 ```
 
 Class for using official API requests.
+
+<a name="api_requests.CodeforcesApi.__init__"></a>
+#### \_\_init\_\_
+
+```python
+ | __init__()
+```
+
+Initializing class. All we will need is session to optimize performance.
 
 <a name="api_requests.CodeforcesApi.blog_entry_comments"></a>
 #### blog\_entry\_comments
@@ -280,6 +291,15 @@ Parse methods from codeforces.com
 ```python
 class CodeforcesParser()
 ```
+
+<a name="parse_methods.CodeforcesParser.__init__"></a>
+#### \_\_init\_\_
+
+```python
+ | __init__()
+```
+
+Initializing class. All we will need is session to optimize performance.
 
 <a name="parse_methods.CodeforcesParser.get_solution"></a>
 #### get\_solution
