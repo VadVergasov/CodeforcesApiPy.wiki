@@ -1,100 +1,40 @@
 # Table of Contents
 
-* [\_\_init\_\_](#.__init__)
-* [api\_request\_maker](#.api_request_maker)
-  * [\_\_init\_\_](#.api_request_maker.CodeforcesApiRequestMaker.__init__)
-  * [generate\_url](#.api_request_maker.CodeforcesApiRequestMaker.generate_url)
-  * [check\_return\_code](#.api_request_maker.CodeforcesApiRequestMaker.check_return_code)
-  * [renew\_rand](#.api_request_maker.CodeforcesApiRequestMaker.renew_rand)
-* [parse\_methods](#.parse_methods)
-  * [get\_solution](#.parse_methods.CodeforcesParser.get_solution)
-* [api\_requests](#.api_requests)
-  * [CodeforcesApi](#.api_requests.CodeforcesApi)
-    * [blog\_entry\_comments](#.api_requests.CodeforcesApi.blog_entry_comments)
-    * [blog\_entry\_view](#.api_requests.CodeforcesApi.blog_entry_view)
-    * [contest\_hacks](#.api_requests.CodeforcesApi.contest_hacks)
-    * [contest\_list](#.api_requests.CodeforcesApi.contest_list)
-    * [contest\_rating\_changes](#.api_requests.CodeforcesApi.contest_rating_changes)
-    * [contest\_standings](#.api_requests.CodeforcesApi.contest_standings)
-    * [contest\_status](#.api_requests.CodeforcesApi.contest_status)
-    * [problemset\_problems](#.api_requests.CodeforcesApi.problemset_problems)
-    * [problemset\_recent\_status](#.api_requests.CodeforcesApi.problemset_recent_status)
-    * [recent\_actions](#.api_requests.CodeforcesApi.recent_actions)
-    * [user\_blog\_entries](#.api_requests.CodeforcesApi.user_blog_entries)
-    * [user\_friends](#.api_requests.CodeforcesApi.user_friends)
-    * [user\_info](#.api_requests.CodeforcesApi.user_info)
-    * [user\_rated\_list](#.api_requests.CodeforcesApi.user_rated_list)
-    * [user\_rating](#.api_requests.CodeforcesApi.user_rating)
-    * [user\_status](#.api_requests.CodeforcesApi.user_status)
+* [api\_requests](#api_requests)
+  * [CodeforcesApi](#api_requests.CodeforcesApi)
+    * [blog\_entry\_comments](#api_requests.CodeforcesApi.blog_entry_comments)
+    * [blog\_entry\_view](#api_requests.CodeforcesApi.blog_entry_view)
+    * [contest\_hacks](#api_requests.CodeforcesApi.contest_hacks)
+    * [contest\_list](#api_requests.CodeforcesApi.contest_list)
+    * [contest\_rating\_changes](#api_requests.CodeforcesApi.contest_rating_changes)
+    * [contest\_standings](#api_requests.CodeforcesApi.contest_standings)
+    * [contest\_status](#api_requests.CodeforcesApi.contest_status)
+    * [problemset\_problems](#api_requests.CodeforcesApi.problemset_problems)
+    * [problemset\_recent\_status](#api_requests.CodeforcesApi.problemset_recent_status)
+    * [recent\_actions](#api_requests.CodeforcesApi.recent_actions)
+    * [user\_blog\_entries](#api_requests.CodeforcesApi.user_blog_entries)
+    * [user\_friends](#api_requests.CodeforcesApi.user_friends)
+    * [user\_info](#api_requests.CodeforcesApi.user_info)
+    * [user\_rated\_list](#api_requests.CodeforcesApi.user_rated_list)
+    * [user\_rating](#api_requests.CodeforcesApi.user_rating)
+    * [user\_status](#api_requests.CodeforcesApi.user_status)
+* [parse\_methods](#parse_methods)
+  * [CodeforcesParser](#parse_methods.CodeforcesParser)
+    * [get\_solution](#parse_methods.CodeforcesParser.get_solution)
+* [\_\_init\_\_](#__init__)
+* [api\_request\_maker](#api_request_maker)
+  * [CodeforcesApiRequestMaker](#api_request_maker.CodeforcesApiRequestMaker)
+    * [\_\_init\_\_](#api_request_maker.CodeforcesApiRequestMaker.__init__)
+    * [generate\_url](#api_request_maker.CodeforcesApiRequestMaker.generate_url)
+    * [check\_return\_code](#api_request_maker.CodeforcesApiRequestMaker.check_return_code)
+    * [renew\_rand](#api_request_maker.CodeforcesApiRequestMaker.renew_rand)
 
-<a name=".__init__"></a>
-# \_\_init\_\_
-
-Importing all classes from modules
-
-<a name=".api_request_maker"></a>
-# api\_request\_maker
-
-<a name=".api_request_maker.CodeforcesApiRequestMaker.__init__"></a>
-#### \_\_init\_\_
-
-```python
- | __init__(api_key=None, secret=None, random_number=1000000)
-```
-
-Initializes main variables: api_key, secret, random (default is between 1
-and 1000000 unless specified)
-
-<a name=".api_request_maker.CodeforcesApiRequestMaker.generate_url"></a>
-#### generate\_url
-
-```python
- | generate_url(method_name, **fields)
-```
-
-Generates request URL for API.
-
-<a name=".api_request_maker.CodeforcesApiRequestMaker.check_return_code"></a>
-#### check\_return\_code
-
-```python
- | check_return_code(response)
-```
-
-Checks if a returned response is OK.
-
-If not OK Exception will be raised will additional info.
-
-<a name=".api_request_maker.CodeforcesApiRequestMaker.renew_rand"></a>
-#### renew\_rand
-
-```python
- | renew_rand(random_number=1000000)
-```
-
-It's recommended that you renew your apiSig for each request
-default is between 100000 and 1000000 unless specified)
-
-<a name=".parse_methods"></a>
-# parse\_methods
-
-Parse methods from codeforces.com
-
-<a name=".parse_methods.CodeforcesParser.get_solution"></a>
-#### get\_solution
-
-```python
- | get_solution(contest_id, submit_id)
-```
-
-Returns source code for specified submit.
-
-<a name=".api_requests"></a>
+<a name="api_requests"></a>
 # api\_requests
 
 The main class for requests.
 
-<a name=".api_requests.CodeforcesApi"></a>
+<a name="api_requests.CodeforcesApi"></a>
 ## CodeforcesApi Objects
 
 ```python
@@ -103,7 +43,7 @@ class CodeforcesApi(CodeforcesApiRequestMaker)
 
 Class for using official API requests.
 
-<a name=".api_requests.CodeforcesApi.blog_entry_comments"></a>
+<a name="api_requests.CodeforcesApi.blog_entry_comments"></a>
 #### blog\_entry\_comments
 
 ```python
@@ -114,7 +54,7 @@ Get blogEntry.commnets for blog , blog_entry_id required.
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.blog_entry_view"></a>
+<a name="api_requests.CodeforcesApi.blog_entry_view"></a>
 #### blog\_entry\_view
 
 ```python
@@ -125,7 +65,7 @@ Get blogEntry.view for blog, blog_entry_id required.
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.contest_hacks"></a>
+<a name="api_requests.CodeforcesApi.contest_hacks"></a>
 #### contest\_hacks
 
 ```python
@@ -136,7 +76,7 @@ Get contest.hacks for contest, contest_id required.
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.contest_list"></a>
+<a name="api_requests.CodeforcesApi.contest_list"></a>
 #### contest\_list
 
 ```python
@@ -147,7 +87,7 @@ Get all contests, you can get all gym by gym parameter.
 
 Returns parsed response from codeforces.com
 
-<a name=".api_requests.CodeforcesApi.contest_rating_changes"></a>
+<a name="api_requests.CodeforcesApi.contest_rating_changes"></a>
 #### contest\_rating\_changes
 
 ```python
@@ -158,7 +98,7 @@ Get contest.ratingChanges for contest, contest_id required.
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.contest_standings"></a>
+<a name="api_requests.CodeforcesApi.contest_standings"></a>
 #### contest\_standings
 
 ```python
@@ -179,7 +119,7 @@ Show_unofficial is used for adding or removing not official participants.
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.contest_status"></a>
+<a name="api_requests.CodeforcesApi.contest_status"></a>
 #### contest\_status
 
 ```python
@@ -196,7 +136,7 @@ handle is used for specifying a user.
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.problemset_problems"></a>
+<a name="api_requests.CodeforcesApi.problemset_problems"></a>
 #### problemset\_problems
 
 ```python
@@ -213,7 +153,7 @@ For example 'acmsguru'.
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.problemset_recent_status"></a>
+<a name="api_requests.CodeforcesApi.problemset_recent_status"></a>
 #### problemset\_recent\_status
 
 ```python
@@ -230,7 +170,7 @@ For example 'acmsguru'.
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.recent_actions"></a>
+<a name="api_requests.CodeforcesApi.recent_actions"></a>
 #### recent\_actions
 
 ```python
@@ -245,7 +185,7 @@ Max_count should be less or equal to 100.
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.user_blog_entries"></a>
+<a name="api_requests.CodeforcesApi.user_blog_entries"></a>
 #### user\_blog\_entries
 
 ```python
@@ -258,7 +198,7 @@ Handle is required.
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.user_friends"></a>
+<a name="api_requests.CodeforcesApi.user_friends"></a>
 #### user\_friends
 
 ```python
@@ -273,7 +213,7 @@ Only_online should be boolean.
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.user_info"></a>
+<a name="api_requests.CodeforcesApi.user_info"></a>
 #### user\_info
 
 ```python
@@ -286,7 +226,7 @@ Handles should be a list of users, up to 10000 but it is recommended to use less
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.user_rated_list"></a>
+<a name="api_requests.CodeforcesApi.user_rated_list"></a>
 #### user\_rated\_list
 
 ```python
@@ -299,7 +239,7 @@ Active_only is used to show only users, which participated last month.
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.user_rating"></a>
+<a name="api_requests.CodeforcesApi.user_rating"></a>
 #### user\_rating
 
 ```python
@@ -312,7 +252,7 @@ Handle should be a string.
 
 Returns parsed response from codeforces.com.
 
-<a name=".api_requests.CodeforcesApi.user_status"></a>
+<a name="api_requests.CodeforcesApi.user_status"></a>
 #### user\_status
 
 ```python
@@ -328,4 +268,80 @@ From was replaced with a start because from is reserved python word.
 Count is the number of attempts to return.
 
 Returns parsed response from codeforces.com.
+
+<a name="parse_methods"></a>
+# parse\_methods
+
+Parse methods from codeforces.com
+
+<a name="parse_methods.CodeforcesParser"></a>
+## CodeforcesParser Objects
+
+```python
+class CodeforcesParser()
+```
+
+<a name="parse_methods.CodeforcesParser.get_solution"></a>
+#### get\_solution
+
+```python
+ | get_solution(contest_id, submit_id)
+```
+
+Returns source code for specified submit.
+
+<a name="__init__"></a>
+# \_\_init\_\_
+
+Importing all classes from modules
+
+<a name="api_request_maker"></a>
+# api\_request\_maker
+
+<a name="api_request_maker.CodeforcesApiRequestMaker"></a>
+## CodeforcesApiRequestMaker Objects
+
+```python
+class CodeforcesApiRequestMaker()
+```
+
+<a name="api_request_maker.CodeforcesApiRequestMaker.__init__"></a>
+#### \_\_init\_\_
+
+```python
+ | __init__(api_key=None, secret=None, random_number=1000000)
+```
+
+Initializes main variables: api_key, secret, random (default is between 1
+and 1000000 unless specified)
+
+<a name="api_request_maker.CodeforcesApiRequestMaker.generate_url"></a>
+#### generate\_url
+
+```python
+ | generate_url(method_name, **fields)
+```
+
+Generates request URL for API.
+
+<a name="api_request_maker.CodeforcesApiRequestMaker.check_return_code"></a>
+#### check\_return\_code
+
+```python
+ | check_return_code(response)
+```
+
+Checks if a returned response is OK.
+
+If not OK Exception will be raised will additional info.
+
+<a name="api_request_maker.CodeforcesApiRequestMaker.renew_rand"></a>
+#### renew\_rand
+
+```python
+ | renew_rand(random_number=1000000)
+```
+
+It's recommended that you renew your apiSig for each request
+default is between 100000 and 1000000 unless specified)
 
