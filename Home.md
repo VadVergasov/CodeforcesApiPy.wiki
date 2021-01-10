@@ -290,6 +290,10 @@ class CodeforcesParser()
 
 Returns source code for specified submit.
 
+contest_id is the id of contest.
+
+submit_id is the id of sumbission.
+
 <a name="__init__"></a>
 # \_\_init\_\_
 
