@@ -23,6 +23,7 @@
   * [CodeforcesParser](#parse_methods.CodeforcesParser)
     * [\_\_init\_\_](#parse_methods.CodeforcesParser.__init__)
     * [get\_solution](#parse_methods.CodeforcesParser.get_solution)
+    * [get\_tags](#parse_methods.CodeforcesParser.get_tags)
 * [\_\_init\_\_](#__init__)
 * [api\_request\_maker](#api_request_maker)
   * [CodeforcesApiRequestMaker](#api_request_maker.CodeforcesApiRequestMaker)
@@ -49,7 +50,7 @@ Class for using official API requests.
 #### \_\_init\_\_
 
 ```python
- | __init__()
+ | __init__(api_key=None, secret=None, random_number=1000000)
 ```
 
 Initializing class. All we will need is session to optimize performance.
@@ -313,6 +314,19 @@ Returns source code for specified submit.
 contest_id is the id of contest.
 
 submit_id is the id of sumbission.
+
+<a name="parse_methods.CodeforcesParser.get_tags"></a>
+#### get\_tags
+
+```python
+ | get_tags(contest_id, index)
+```
+
+Get tags of given problem.
+
+contest_id is number of contest.
+
+index is number of problem, better to be capital letter. Also could be integer or lowercase letter.
 
 <a name="__init__"></a>
 # \_\_init\_\_
