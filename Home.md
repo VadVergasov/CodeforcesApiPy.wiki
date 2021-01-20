@@ -28,14 +28,14 @@
 * [api\_request\_maker](#api_request_maker)
   * [CodeforcesApiRequestMaker](#api_request_maker.CodeforcesApiRequestMaker)
     * [\_\_init\_\_](#api_request_maker.CodeforcesApiRequestMaker.__init__)
-    * [generate\_url](#api_request_maker.CodeforcesApiRequestMaker.generate_url)
+    * [generate\_request](#api_request_maker.CodeforcesApiRequestMaker.generate_request)
     * [check\_return\_code](#api_request_maker.CodeforcesApiRequestMaker.check_return_code)
     * [renew\_rand](#api_request_maker.CodeforcesApiRequestMaker.renew_rand)
 
 <a name="api_requests"></a>
 # api\_requests
 
-The main class for requests.
+The main class for the API requests.
 
 <a name="api_requests.CodeforcesApi"></a>
 ## CodeforcesApi Objects
@@ -53,7 +53,7 @@ Class for using official API requests.
  | __init__(api_key=None, secret=None, random_number=1000000)
 ```
 
-Initializing class. All we will need is session to optimize performance.
+Initializing class. All we will need is a session to optimize performance.
 
 <a name="api_requests.CodeforcesApi.blog_entry_comments"></a>
 #### blog\_entry\_comments
@@ -62,7 +62,7 @@ Initializing class. All we will need is session to optimize performance.
  | blog_entry_comments(blog_entry_id)
 ```
 
-Get blogEntry.commnets for blog , blog_entry_id required.
+Get blogEntry.commnets for blog, blog_entry_id required.
 
 Returns parsed response from codeforces.com.
 
@@ -95,7 +95,7 @@ Returns parsed response from codeforces.com.
  | contest_list(gym=False)
 ```
 
-Get all contests, you can get all gym by gym parameter.
+Get all contests you can get all gym by gym parameter.
 
 Returns parsed response from codeforces.com
 
@@ -106,7 +106,7 @@ Returns parsed response from codeforces.com
  | contest_rating_changes(contest_id)
 ```
 
-Get contest.ratingChanges for contest, contest_id required.
+Get contest.ratingChanges for the contest, contest_id required.
 
 Returns parsed response from codeforces.com.
 
@@ -121,13 +121,13 @@ Get contest.standings for contest, contest_id required.
 
 From is replaced with a start, because from is reserved python word.
 
-Count defines how many submits will be returned.
+count defines how many submits will be returned.
 
-handles should be a list of handles to get (max 10000) but it is recommended to use less than 500 because HTTP request length is set to 8000.
+handles should be a list of handles to get (max 10000).
 
-Room is the number of the room which is needed.
+room is the number of the room which is needed.
 
-Show_unofficial is used for adding or removing not official participants.
+show_unofficial is used for adding or removing not official participants.
 
 Returns parsed response from codeforces.com.
 
@@ -159,9 +159,7 @@ Get problemset.problems.
 
 tags is a list of tags for tasks.
 
-problemset_name is a string with an additional archive name.
-
-For example 'acmsguru'.
+problemset_name is a string with an additional archive name. For example 'acmsguru'.
 
 Returns parsed response from codeforces.com.
 
@@ -191,9 +189,9 @@ Returns parsed response from codeforces.com.
 
 Get recentActions.
 
-Max_count is the number of returned actions.
+max_count is the number of returned actions.
 
-Max_count should be less or equal to 100.
+max_count should be less or equal to 100.
 
 Returns parsed response from codeforces.com.
 
@@ -206,7 +204,7 @@ Returns parsed response from codeforces.com.
 
 Get user.blogEntries.
 
-Handle is required.
+handle is required.
 
 Returns parsed response from codeforces.com.
 
@@ -221,7 +219,7 @@ Get user.friends.
 
 Auth is required for this method, so create a class instance with api_key and secret.
 
-Only_online should be boolean.
+only_online should be boolean.
 
 Returns parsed response from codeforces.com.
 
@@ -234,7 +232,7 @@ Returns parsed response from codeforces.com.
 
 Get user.info.
 
-Handles should be a list of users, up to 10000 but it is recommended to use less than 500 because HTTP request length is set to 8000.
+handles should be a list of users, up to 10000.
 
 Returns parsed response from codeforces.com.
 
@@ -247,7 +245,7 @@ Returns parsed response from codeforces.com.
 
 Get user.ratedList.
 
-Active_only is used to show only users, which participated last month.
+active_only is used to show only users, which participated last month.
 
 Returns parsed response from codeforces.com.
 
@@ -260,7 +258,7 @@ Returns parsed response from codeforces.com.
 
 Get user.rating.
 
-Handle should be a string.
+handle should be a string.
 
 Returns parsed response from codeforces.com.
 
@@ -273,11 +271,11 @@ Returns parsed response from codeforces.com.
 
 Get user.status.
 
-Handle is required.
+handle is required.
 
 From was replaced with a start because from is reserved python word.
 
-Count is the number of attempts to return.
+count is the number of attempts to return.
 
 Returns parsed response from codeforces.com.
 
@@ -300,7 +298,7 @@ class CodeforcesParser()
  | __init__()
 ```
 
-Initializing class. All we will need is session to optimize performance.
+Initializing class. All we will need is a session to optimize performance.
 
 <a name="parse_methods.CodeforcesParser.get_solution"></a>
 #### get\_solution
@@ -319,14 +317,16 @@ submit_id is the id of sumbission.
 #### get\_tags
 
 ```python
- | get_tags(contest_id, index)
+ | get_tags(contest_id, index, include_rating=False)
 ```
 
-Get tags of given problem.
+Get tags of the given problem.
 
-contest_id is number of contest.
+contest_id is the number of the contest.
 
-index is number of problem, better to be capital letter. Also could be integer or lowercase letter.
+index is the number of the problem, better to be a capital letter. Also could be an integer or lowercase letter.
+
+include_rating is bool which indicates include or not task rating.
 
 <a name="__init__"></a>
 # \_\_init\_\_
@@ -335,6 +335,8 @@ Importing all classes from modules
 
 <a name="api_request_maker"></a>
 # api\_request\_maker
+
+Class for generating request URLs, which includes working with random, unpacking parameters, calculating hashes.
 
 <a name="api_request_maker.CodeforcesApiRequestMaker"></a>
 ## CodeforcesApiRequestMaker Objects
@@ -353,11 +355,11 @@ class CodeforcesApiRequestMaker()
 Initializes main variables: api_key, secret, random (default is between 1
 and 1000000 unless specified)
 
-<a name="api_request_maker.CodeforcesApiRequestMaker.generate_url"></a>
-#### generate\_url
+<a name="api_request_maker.CodeforcesApiRequestMaker.generate_request"></a>
+#### generate\_request
 
 ```python
- | generate_url(method_name, **fields)
+ | generate_request(method_name, **fields)
 ```
 
 Generates request URL for API.
