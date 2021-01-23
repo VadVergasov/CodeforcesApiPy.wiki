@@ -50,7 +50,7 @@ Class for using official API requests.
 #### \_\_init\_\_
 
 ```python
- | __init__(api_key=None, secret=None, random_number=1000000)
+ | __init__(api_key=None, secret=None, random_number=1000000, method="POST")
 ```
 
 Initializing class. All we will need is a session to optimize performance.
@@ -362,7 +362,7 @@ and 1000000 unless specified)
  | generate_request(method_name, **fields)
 ```
 
-Generates request URL for API.
+Generates request URL and data for API.
 
 <a name="api_request_maker.CodeforcesApiRequestMaker.check_return_code"></a>
 #### check\_return\_code
