@@ -1,5 +1,12 @@
 # Table of Contents
 
+* [api\_request\_maker](#api_request_maker)
+  * [CodeforcesApiRequestMaker](#api_request_maker.CodeforcesApiRequestMaker)
+    * [\_\_init\_\_](#api_request_maker.CodeforcesApiRequestMaker.__init__)
+    * [generate\_request](#api_request_maker.CodeforcesApiRequestMaker.generate_request)
+    * [check\_return\_code](#api_request_maker.CodeforcesApiRequestMaker.check_return_code)
+    * [renew\_rand](#api_request_maker.CodeforcesApiRequestMaker.renew_rand)
+* [\_\_init\_\_](#__init__)
 * [types](#types)
   * [Dictionaryable](#types.Dictionaryable)
     * [to\_dict](#types.Dictionaryable.to_dict)
@@ -30,14 +37,90 @@
     * [\_\_init\_\_](#parse_methods.CodeforcesParser.__init__)
     * [get\_solution](#parse_methods.CodeforcesParser.get_solution)
     * [get\_tags](#parse_methods.CodeforcesParser.get_tags)
-* [api\_request\_maker](#api_request_maker)
-  * [CodeforcesApiRequestMaker](#api_request_maker.CodeforcesApiRequestMaker)
-    * [\_\_init\_\_](#api_request_maker.CodeforcesApiRequestMaker.__init__)
-    * [generate\_request](#api_request_maker.CodeforcesApiRequestMaker.generate_request)
-    * [check\_return\_code](#api_request_maker.CodeforcesApiRequestMaker.check_return_code)
-    * [renew\_rand](#api_request_maker.CodeforcesApiRequestMaker.renew_rand)
-* [\_\_init\_\_](#__init__)
 * [version](#version)
+
+<a name="api_request_maker"></a>
+# api\_request\_maker
+
+Class for generating request URLs, which includes working with random, unpacking parameters, calculating hashes.
+Copyright (C) 2021 Vadim Vergasov
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+<a name="api_request_maker.CodeforcesApiRequestMaker"></a>
+## CodeforcesApiRequestMaker Objects
+
+```python
+class CodeforcesApiRequestMaker()
+```
+
+<a name="api_request_maker.CodeforcesApiRequestMaker.__init__"></a>
+#### \_\_init\_\_
+
+```python
+ | __init__(api_key=None, secret=None, random_number=1000000)
+```
+
+Initializes main variables: api_key, secret, random (default is between 1
+and 1000000 unless specified)
+
+<a name="api_request_maker.CodeforcesApiRequestMaker.generate_request"></a>
+#### generate\_request
+
+```python
+ | generate_request(method_name, **fields)
+```
+
+Generates request URL and data for API.
+
+<a name="api_request_maker.CodeforcesApiRequestMaker.check_return_code"></a>
+#### check\_return\_code
+
+```python
+ | check_return_code(response)
+```
+
+Checks if a returned response is OK.
+
+If not OK Exception will be raised will additional info.
+
+<a name="api_request_maker.CodeforcesApiRequestMaker.renew_rand"></a>
+#### renew\_rand
+
+```python
+ | renew_rand(random_number=1000000)
+```
+
+It's recommended that you renew your apiSig for each request
+default is between 100000 and 1000000 unless specified)
+
+<a name="__init__"></a>
+# \_\_init\_\_
+
+Importing all classes from modules
+Copyright (C) 2021 Vadim Vergasov
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 <a name="types"></a>
 # types
@@ -447,89 +530,6 @@ contest_id is the number of the contest.
 index is the number of the problem, better to be a capital letter. Also could be an integer or lowercase letter.
 
 include_rating is bool which indicates include or not task rating.
-
-<a name="api_request_maker"></a>
-# api\_request\_maker
-
-Class for generating request URLs, which includes working with random, unpacking parameters, calculating hashes.
-Copyright (C) 2021 Vadim Vergasov
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
-<a name="api_request_maker.CodeforcesApiRequestMaker"></a>
-## CodeforcesApiRequestMaker Objects
-
-```python
-class CodeforcesApiRequestMaker()
-```
-
-<a name="api_request_maker.CodeforcesApiRequestMaker.__init__"></a>
-#### \_\_init\_\_
-
-```python
- | __init__(api_key=None, secret=None, random_number=1000000)
-```
-
-Initializes main variables: api_key, secret, random (default is between 1
-and 1000000 unless specified)
-
-<a name="api_request_maker.CodeforcesApiRequestMaker.generate_request"></a>
-#### generate\_request
-
-```python
- | generate_request(method_name, **fields)
-```
-
-Generates request URL and data for API.
-
-<a name="api_request_maker.CodeforcesApiRequestMaker.check_return_code"></a>
-#### check\_return\_code
-
-```python
- | check_return_code(response)
-```
-
-Checks if a returned response is OK.
-
-If not OK Exception will be raised will additional info.
-
-<a name="api_request_maker.CodeforcesApiRequestMaker.renew_rand"></a>
-#### renew\_rand
-
-```python
- | renew_rand(random_number=1000000)
-```
-
-It's recommended that you renew your apiSig for each request
-default is between 100000 and 1000000 unless specified)
-
-<a name="__init__"></a>
-# \_\_init\_\_
-
-Importing all classes from modules
-Copyright (C) 2021 Vadim Vergasov
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 <a name="version"></a>
 # version
