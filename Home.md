@@ -236,6 +236,7 @@ def to_dict()
 ```
 
 Returns a DICT with class field values
+
 This function must be overridden by subclasses.
 
 **Returns**:
@@ -263,6 +264,7 @@ def from_json(cls, json_string)
 ```
 
 Returns an instance of this class from the given json dict or string.
+
 This function must be overridden by subclasses.
 
 **Returns**:
@@ -279,15 +281,12 @@ def check_json(json_type)
 ```
 
 Checks whether json_type is a dict or a string. If it is already a dict, it is returned as-is.
+
 If it is not, it is converted to a dict by means of json.loads(json_type)
 
 **Arguments**:
 
 - `json_type`: 
-
-**Returns**:
-
-
 
 <a id="version"></a>
 
