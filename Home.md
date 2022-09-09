@@ -1,22 +1,12 @@
 # Table of Contents
 
-* [api\_request\_maker](#api_request_maker)
-  * [CodeforcesApiRequestMaker](#api_request_maker.CodeforcesApiRequestMaker)
-    * [\_\_init\_\_](#api_request_maker.CodeforcesApiRequestMaker.__init__)
-    * [generate\_request](#api_request_maker.CodeforcesApiRequestMaker.generate_request)
-    * [check\_return\_code](#api_request_maker.CodeforcesApiRequestMaker.check_return_code)
-    * [renew\_rand](#api_request_maker.CodeforcesApiRequestMaker.renew_rand)
+* [version](#version)
 * [types](#types)
   * [Dictionaryable](#types.Dictionaryable)
     * [to\_dict](#types.Dictionaryable.to_dict)
   * [JSONDeserializable](#types.JSONDeserializable)
     * [from\_json](#types.JSONDeserializable.from_json)
     * [check\_json](#types.JSONDeserializable.check_json)
-* [parse\_methods](#parse_methods)
-  * [CodeforcesParser](#parse_methods.CodeforcesParser)
-    * [\_\_init\_\_](#parse_methods.CodeforcesParser.__init__)
-    * [get\_solution](#parse_methods.CodeforcesParser.get_solution)
-    * [get\_tags](#parse_methods.CodeforcesParser.get_tags)
 * [api\_requests](#api_requests)
   * [CodeforcesApi](#api_requests.CodeforcesApi)
     * [\_\_init\_\_](#api_requests.CodeforcesApi.__init__)
@@ -36,79 +26,22 @@
     * [user\_rated\_list](#api_requests.CodeforcesApi.user_rated_list)
     * [user\_rating](#api_requests.CodeforcesApi.user_rating)
     * [user\_status](#api_requests.CodeforcesApi.user_status)
-* [version](#version)
+* [api\_request\_maker](#api_request_maker)
+  * [CodeforcesApiRequestMaker](#api_request_maker.CodeforcesApiRequestMaker)
+    * [\_\_init\_\_](#api_request_maker.CodeforcesApiRequestMaker.__init__)
+    * [generate\_request](#api_request_maker.CodeforcesApiRequestMaker.generate_request)
+    * [check\_return\_code](#api_request_maker.CodeforcesApiRequestMaker.check_return_code)
+    * [renew\_rand](#api_request_maker.CodeforcesApiRequestMaker.renew_rand)
 * [\_\_init\_\_](#__init__)
+* [parse\_methods](#parse_methods)
+  * [CodeforcesParser](#parse_methods.CodeforcesParser)
+    * [\_\_init\_\_](#parse_methods.CodeforcesParser.__init__)
+    * [get\_solution](#parse_methods.CodeforcesParser.get_solution)
+    * [get\_tags](#parse_methods.CodeforcesParser.get_tags)
 
-<a id="api_request_maker"></a>
+<a id="version"></a>
 
-# api\_request\_maker
-
-Class for generating request URLs, which includes working with random, unpacking parameters, calculating hashes.
-Copyright (C) 2021 Vadim Vergasov
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
-<a id="api_request_maker.CodeforcesApiRequestMaker"></a>
-
-## CodeforcesApiRequestMaker Objects
-
-```python
-class CodeforcesApiRequestMaker()
-```
-
-<a id="api_request_maker.CodeforcesApiRequestMaker.__init__"></a>
-
-#### \_\_init\_\_
-
-```python
-def __init__(api_key=None, secret=None, random_number=1000000)
-```
-
-Initializes main variables: api_key, secret, random (default is between 1
-and 1000000 unless specified)
-
-<a id="api_request_maker.CodeforcesApiRequestMaker.generate_request"></a>
-
-#### generate\_request
-
-```python
-def generate_request(method_name, **fields)
-```
-
-Generates request URL and data for API.
-
-<a id="api_request_maker.CodeforcesApiRequestMaker.check_return_code"></a>
-
-#### check\_return\_code
-
-```python
-def check_return_code(response)
-```
-
-Checks if a returned response is OK.
-
-If not OK Exception will be raised will additional info.
-
-<a id="api_request_maker.CodeforcesApiRequestMaker.renew_rand"></a>
-
-#### renew\_rand
-
-```python
-def renew_rand(random_number=1000000)
-```
-
-It's recommended that you renew your apiSig for each request
-default is between 100000 and 1000000 unless specified)
+# version
 
 <a id="types"></a>
 
@@ -202,73 +135,6 @@ If it is not, it is converted to a dict by means of json.loads(json_type)
 
 - `json_type`: 
 
-<a id="parse_methods"></a>
-
-# parse\_methods
-
-Parse methods from codeforces.com
-Copyright (C) 2021 Vadim Vergasov
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
-<a id="parse_methods.CodeforcesParser"></a>
-
-## CodeforcesParser Objects
-
-```python
-class CodeforcesParser()
-```
-
-<a id="parse_methods.CodeforcesParser.__init__"></a>
-
-#### \_\_init\_\_
-
-```python
-def __init__()
-```
-
-Initializing class. All we will need is a session to optimize performance.
-
-<a id="parse_methods.CodeforcesParser.get_solution"></a>
-
-#### get\_solution
-
-```python
-def get_solution(contest_id, submit_id)
-```
-
-Returns source code for specified submit.
-
-contest_id is the id of contest.
-
-submit_id is the id of sumbission.
-
-<a id="parse_methods.CodeforcesParser.get_tags"></a>
-
-#### get\_tags
-
-```python
-def get_tags(contest_id, index, include_rating=False)
-```
-
-Get tags of the given problem.
-
-contest_id is the number of the contest.
-
-index is the number of the problem, better to be a capital letter. Also could be an integer or lowercase letter.
-
-include_rating is bool which indicates include or not task rating.
-
 <a id="api_requests"></a>
 
 # api\_requests
@@ -316,7 +182,7 @@ Initializing class. All we will need is a session to optimize performance.
 def blog_entry_comments(blog_entry_id)
 ```
 
-Get blogEntry.commnets for blog, blog_entry_id required.
+Get blogEntry.comments for blog, blog_entry_id required.
 
 Returns parsed response from codeforces.com.
 
@@ -553,9 +419,76 @@ count is the number of attempts to return.
 
 Returns parsed response from codeforces.com.
 
-<a id="version"></a>
+<a id="api_request_maker"></a>
 
-# version
+# api\_request\_maker
+
+Class for generating request URLs, which includes working with random, unpacking parameters, calculating hashes.
+Copyright (C) 2021 Vadim Vergasov
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+<a id="api_request_maker.CodeforcesApiRequestMaker"></a>
+
+## CodeforcesApiRequestMaker Objects
+
+```python
+class CodeforcesApiRequestMaker()
+```
+
+<a id="api_request_maker.CodeforcesApiRequestMaker.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(api_key=None, secret=None, random_number=1000000)
+```
+
+Initializes main variables: api_key, secret, random (default is between 1
+and 1000000 unless specified)
+
+<a id="api_request_maker.CodeforcesApiRequestMaker.generate_request"></a>
+
+#### generate\_request
+
+```python
+def generate_request(method_name, **fields)
+```
+
+Generates request URL and data for API.
+
+<a id="api_request_maker.CodeforcesApiRequestMaker.check_return_code"></a>
+
+#### check\_return\_code
+
+```python
+def check_return_code(response)
+```
+
+Checks if a returned response is OK.
+
+If not OK Exception will be raised will additional info.
+
+<a id="api_request_maker.CodeforcesApiRequestMaker.renew_rand"></a>
+
+#### renew\_rand
+
+```python
+def renew_rand(random_number=1000000)
+```
+
+It's recommended that you renew your apiSig for each request
+default is between 100000 and 1000000 unless specified)
 
 <a id="__init__"></a>
 
@@ -575,4 +508,71 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+<a id="parse_methods"></a>
+
+# parse\_methods
+
+Parse methods from codeforces.com
+Copyright (C) 2021 Vadim Vergasov
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+<a id="parse_methods.CodeforcesParser"></a>
+
+## CodeforcesParser Objects
+
+```python
+class CodeforcesParser()
+```
+
+<a id="parse_methods.CodeforcesParser.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__()
+```
+
+Initializing class. All we will need is a session to optimize performance.
+
+<a id="parse_methods.CodeforcesParser.get_solution"></a>
+
+#### get\_solution
+
+```python
+def get_solution(contest_id, submit_id)
+```
+
+Returns source code for specified submit.
+
+contest_id is the id of contest.
+
+submit_id is the id of submission.
+
+<a id="parse_methods.CodeforcesParser.get_tags"></a>
+
+#### get\_tags
+
+```python
+def get_tags(contest_id, index, include_rating=False)
+```
+
+Get tags in lexicographical order of the given problem.
+
+contest_id is the number of the contest.
+
+index is the number of the problem, better to be a capital letter. Also could be an integer or lowercase letter.
+
+include_rating is bool which indicates include or not task rating.
 
